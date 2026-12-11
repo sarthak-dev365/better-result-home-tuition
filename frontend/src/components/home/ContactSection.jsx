@@ -28,8 +28,8 @@ const contactDetails = [
   {
     icon: Phone,
     title: "Call Us",
-    value: "+91 70373 74833",
-    href: "tel:+917037374833",
+    value: "+91 70373 74833 , +91 701763 3455",
+    href: "tel:+917037374833 , tel:+917017633455",
   },
   {
     icon: Mail,

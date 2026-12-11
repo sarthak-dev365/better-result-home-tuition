@@ -21,8 +21,8 @@ import {
 
 import "@/styles/pages/contact.css";
 
-const PHONE = "+917037374833";
-const PHONE_DISPLAY = "+91 70373 74833";
+const PHONE = "+917037374833 , +917017633455";
+const PHONE_DISPLAY = "+91 70373 74833 , +91 701763 3455";
 const EMAIL = "betterresulthometuition@gmail.com";
 const WHATSAPP = "https://wa.me/917037374833";
 

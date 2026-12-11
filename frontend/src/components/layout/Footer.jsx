@@ -38,10 +38,11 @@ const policyLinks = [
 const contactDetails = [
   {
     icon: Phone,
-    text: "+91 70373 74833",
-    href: "tel:+917037374833",
-    label: "Call us",
+    text: "+91 70373 74833 , +91 701763 3455",
+    href: "tel:+917037374833 , tel:+917017633455",
+    label: "Call us at +91 70373 74833 ",
   },
+
   {
     icon: Mail,
     text: "betterresulthometuition@gmail.com",
