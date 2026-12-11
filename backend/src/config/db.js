@@ -1,18 +1,26 @@
+
 import mysql from "mysql2/promise";
 import fs from "node:fs";
 import { env } from "./env.js";
 
 const caPath = process.env.DB_SSL_CA;
+const caPem = process.env.DB_SSL_CA_PEM;
 
-if (!caPath) {
-  throw new Error("DB_SSL_CA is not configured.");
+const ca = caPem
+  ? caPem.replace(/\\n/g, "\n")
+  : caPath
+    ? fs.readFileSync(caPath, "utf8")
+    : null;
+
+if (!ca) {
+  throw new Error("MySQL CA certificate is not configured.");
 }
 
 export const pool = mysql.createPool({
   ...env.db,
 
   ssl: {
-    ca: fs.readFileSync(caPath),
+    ca,
     rejectUnauthorized: true,
   },
 
