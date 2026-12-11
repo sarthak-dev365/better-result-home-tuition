@@ -1,0 +1,15 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+import cookieParser from "cookie-parser";
+import rateLimit from "express-rate-limit";
+import { env } from "./config/env.js";
+import { publicRoutes } from "./modules/public.routes.js";
+import { businessSettingsRoutes } from "./modules/business-settings.routes.js";
+import { paymentRoutes } from "./modules/payment.routes.js";
+import { adminRoutes } from "./modules/admin.routes.js";
+import { notFound,errorHandler } from "./middleware/errors.js";
+const app=express();app.disable("x-powered-by");app.use(helmet());app.use(cors({origin:(origin,cb)=>!origin||env.frontendUrls.includes(origin)?cb(null,true):cb(new Error("Origin not allowed by CORS")),credentials:true}));app.use(morgan(env.nodeEnv==="production"?"combined":"dev"));app.use(cookieParser());
+app.use(express.json({limit:"2mb"}));app.use(express.urlencoded({extended:true,limit:"2mb"}));app.use("/api",rateLimit({windowMs:15*60*1000,limit:150,standardHeaders:"draft-8",legacyHeaders:false}));
+app.get("/api/health",(req,res)=>res.json({success:true,message:"Better Result Home Tuition API is running",timestamp:new Date().toISOString(),adminRevision:"workspace-routing-014"}));app.use("/api",businessSettingsRoutes);app.use("/api",publicRoutes);app.use("/api",paymentRoutes);app.use("/api/admin",adminRoutes);app.use(notFound);app.use(errorHandler);export default app;

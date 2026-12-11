@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { GraduationCap, ArrowLeft, Headphones } from "lucide-react";
+import "@/styles/pages/teacher-payment.css";
+export const metadata = { title: "Teacher Application Portal", robots: { index: false, follow: false } };
+export default function PortalLayout({children}) { return <div className="brht-standalone"><header className="brht-shell-header"><div className="brht-shell-inner"><Link href="/become-a-teacher" className="brht-shell-brand"><GraduationCap size={30}/><span><strong>Better Result Home Tuition</strong><small>Teacher Application Portal</small></span></Link><a href="tel:+917037374833" className="brht-shell-help"><Headphones size={19}/> Help & support</a></div></header><div className="brht-shell-back"><Link href="/become-a-teacher"><ArrowLeft size={17}/> Registration home</Link></div>{children}<footer className="brht-shell-footer"><span>Better Result Home Tuition</span><Link href="/privacy-policy">Privacy policy</Link><Link href="/refund-policy">Refund policy</Link></footer></div>; }

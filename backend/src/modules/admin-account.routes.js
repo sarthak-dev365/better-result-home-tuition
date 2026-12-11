@@ -1,0 +1,30 @@
+import {Router} from 'express';
+import rateLimit from 'express-rate-limit';
+import bcrypt from 'bcryptjs';
+import {z} from 'zod';
+import {query,transaction} from '../config/db.js';
+import {env} from '../config/env.js';
+import {requireAdmin} from '../middleware/auth.js';
+import {validateBody} from '../middleware/validate.js';
+import {adminToken} from '../utils/tokens.js';
+import {asyncHandler,HttpError} from '../utils/http.js';
+export const accountRoutes=Router();
+const cookie={httpOnly:true,secure:env.cookieSecure,sameSite:env.cookieSameSite,path:'/'};
+const limit=rateLimit({windowMs:15*60*1000,limit:10,standardHeaders:'draft-8',legacyHeaders:false,message:{success:false,message:'Too many attempts. Try again later.'}});
+const current=z.string().min(1).max(200);
+const password=z.string().min(12).refine(s=>Buffer.byteLength(s,'utf8')<=72,'Password must be at most 72 UTF-8 bytes.');
+const email=z.string().trim().email().max(191).transform(s=>s.toLowerCase());
+const audit=(c,id,action)=>c.execute('INSERT INTO admin_audit_logs(admin_id,action,resource,record_id) VALUES(?,?,?,?)',[id,action,'admin_account',id]);
+accountRoutes.use((req,res,next)=>{res.set('Cache-Control','no-store');if(!['GET','HEAD','OPTIONS'].includes(req.method)&&req.headers.origin&&!env.frontendUrls.includes(req.headers.origin))return next(new HttpError(403,'Origin not allowed.'));next();});
+accountRoutes.post('/auth/login',limit,validateBody(z.object({email,password:current}).strict()),asyncHandler(async(req,res)=>{
+ const [a]=await query('SELECT * FROM admins WHERE email=? AND is_active=1 AND role=\'super_admin\'',[req.body.email]);
+ if(!a||!(await bcrypt.compare(req.body.password,a.password_hash)))throw new HttpError(401,'Invalid email or password.');
+ await transaction(async c=>{const [[locked]]=await c.execute('SELECT session_version,is_active,password_hash FROM admins WHERE id=? FOR UPDATE',[a.id]);if(!locked||!locked.is_active||locked.password_hash!==a.password_hash||locked.session_version!==a.session_version)throw new HttpError(401,'Please log in again.');await c.execute('UPDATE admins SET last_login_at=CURRENT_TIMESTAMP WHERE id=?',[a.id]);await audit(c,a.id,'login');});
+ res.cookie(env.cookieName,adminToken(a),{...cookie,maxAge:86400000});res.json({success:true,admin:{id:a.id,name:a.name,email:a.email,role:a.role}});
+}));
+accountRoutes.post('/auth/logout',requireAdmin,asyncHandler(async(req,res)=>{await transaction(async c=>{const [r]=await c.execute('UPDATE admins SET session_version=session_version+1 WHERE id=? AND session_version=?',[req.admin.id,req.adminSessionVersion]);if(r.affectedRows!==1)throw new HttpError(401,'Session expired.');await audit(c,req.admin.id,'logout');});res.clearCookie(env.cookieName,cookie);res.json({success:true,message:'Logged out.'});}));
+accountRoutes.get('/auth/me',requireAdmin,(req,res)=>res.json({success:true,admin:req.admin}));
+async function change(req,action,fields,values){await transaction(async c=>{const [[a]]=await c.execute('SELECT password_hash,session_version,is_active FROM admins WHERE id=? FOR UPDATE',[req.admin.id]);if(!a||!a.is_active||Number(a.session_version)!==req.adminSessionVersion)throw new HttpError(401,'Session expired.');if(!(await bcrypt.compare(req.body.currentPassword,a.password_hash)))throw new HttpError(401,'Incorrect current password.');await c.execute(`UPDATE admins SET ${fields},session_version=session_version+1 WHERE id=?`,[...values,req.admin.id]);await audit(c,req.admin.id,action);});}
+accountRoutes.patch('/auth/profile',requireAdmin,limit,validateBody(z.object({name:z.string().trim().min(2).max(120),email,currentPassword:current}).strict()),asyncHandler(async(req,res)=>{await change(req,'profile_update','name=?,email=?',[req.body.name,req.body.email]);res.clearCookie(env.cookieName,cookie);res.json({success:true,message:'Profile updated. Please log in again.'});}));
+accountRoutes.post('/auth/change-password',requireAdmin,limit,validateBody(z.object({currentPassword:current,newPassword:password}).strict()),asyncHandler(async(req,res)=>{if(req.body.currentPassword===req.body.newPassword)throw new HttpError(400,'Choose a different password.');await change(req,'password_change','password_hash=?',[await bcrypt.hash(req.body.newPassword,12)]);res.clearCookie(env.cookieName,cookie);res.json({success:true,message:'Password updated. Please log in again.'});}));
+accountRoutes.get('/auth/activity',requireAdmin,asyncHandler(async(req,res)=>{const data=await query('SELECT id,action,resource,record_id,created_at FROM admin_audit_logs ORDER BY id DESC LIMIT 100');res.json({success:true,data});}));

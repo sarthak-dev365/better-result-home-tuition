@@ -1,0 +1,1882 @@
+/* ======================================================
+   BETTER RESULT HOME TUITION
+   PROFESSIONAL FREE DEMO WIZARD
+====================================================== */
+
+
+/* ======================================================
+   1. DESIGN VARIABLES & PAGE LAYOUT
+====================================================== */
+
+.demo-wizard-page {
+  --demo-primary: #172f53;
+  --demo-primary-dark: #102440;
+  --demo-primary-light: #244873;
+
+  --demo-accent: #d9792c;
+  --demo-accent-dark: #b85e1d;
+  --demo-accent-light: #fff1e5;
+
+  --demo-background: #f3f6fb;
+  --demo-white: #ffffff;
+
+  --demo-text: #1b2d47;
+  --demo-text-secondary: #526177;
+  --demo-muted: #68778d;
+
+  --demo-border: #dce3ec;
+
+  --demo-success: #16834d;
+  --demo-success-light: #edf9f2;
+
+  --demo-error: #c62828;
+  --demo-error-light: #fff4f4;
+
+  --demo-radius: 12px;
+  --demo-transition: 0.2s ease;
+
+  min-height: 100vh;
+  padding: 52px 20px 65px;
+
+  color: var(--demo-text);
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(36, 72, 115, 0.07),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at top right,
+      rgba(217, 121, 44, 0.08),
+      transparent 40%
+    ),
+    var(--demo-background);
+}
+
+.demo-wizard-page *,
+.demo-wizard-page *::before,
+.demo-wizard-page *::after {
+  box-sizing: border-box;
+}
+
+.wizard-container {
+  width: 100%;
+  max-width: 1040px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+
+/* ======================================================
+   2. PAGE HEADER
+====================================================== */
+
+.wizard-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.wizard-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 15px;
+
+  border: 1px solid #efd5bf;
+  border-radius: 50px;
+
+  color: var(--demo-accent-dark);
+  background: var(--demo-accent-light);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+}
+
+.wizard-header h1 {
+  margin: 15px 0 12px;
+
+  color: var(--demo-primary);
+
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.1px;
+}
+
+.wizard-header p {
+  max-width: 680px;
+  margin: 0 auto;
+
+  color: var(--demo-muted);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* ======================================================
+   3. PROGRESS CARD
+====================================================== */
+
+.wizard-progress {
+  margin-bottom: 24px;
+  padding: 25px 30px;
+
+  border: 1px solid #e1e7ef;
+  border-radius: 18px;
+
+  background: var(--demo-white);
+
+  box-shadow:
+    0 8px 30px rgba(23, 47, 83, 0.05);
+}
+
+.wizard-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 13px;
+
+  color: var(--demo-text-secondary);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wizard-progress-top strong {
+  color: var(--demo-accent-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.wizard-progress-track {
+  width: 100%;
+  height: 8px;
+
+  overflow: hidden;
+
+  border-radius: 50px;
+  background: #e9eef5;
+}
+
+.wizard-progress-track span {
+  display: block;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    var(--demo-accent),
+    #f3ad6c
+  );
+
+  transition: width 0.35s ease;
+}
+
+
+/* ======================================================
+   4. SIX-STEP NAVIGATION
+====================================================== */
+
+.wizard-step-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.wizard-step-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 9px;
+  min-width: 0;
+  padding: 0;
+
+  border: 0;
+
+  color: var(--demo-muted);
+  background: transparent;
+
+  font-family: inherit;
+
+  cursor: default;
+}
+
+.wizard-step-item:not(:disabled) {
+  cursor: pointer;
+}
+
+.wizard-step-item:disabled {
+  opacity: 0.75;
+}
+
+.wizard-step-item.active:disabled {
+  opacity: 1;
+}
+
+.wizard-step-circle {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid #dce3ec;
+  border-radius: 50%;
+
+  color: #68778d;
+  background: #f4f6fa;
+
+  transition:
+    background var(--demo-transition),
+    border-color var(--demo-transition),
+    box-shadow var(--demo-transition),
+    transform var(--demo-transition);
+}
+
+.wizard-step-name {
+  max-width: 100%;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.wizard-step-item.active {
+  color: var(--demo-primary);
+}
+
+.wizard-step-item.active .wizard-step-circle {
+  border-color: var(--demo-primary);
+
+  color: var(--demo-white);
+  background: var(--demo-primary);
+
+  box-shadow:
+    0 0 0 4px #e7edf5,
+    0 5px 14px rgba(23, 47, 83, 0.2);
+}
+
+.wizard-step-item.completed {
+  color: var(--demo-success);
+}
+
+.wizard-step-item.completed .wizard-step-circle {
+  border-color: #bde4cc;
+
+  color: var(--demo-success);
+  background: var(--demo-success-light);
+}
+
+.wizard-step-item:not(:disabled):hover
+.wizard-step-circle {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 12px rgba(23, 47, 83, 0.1);
+}
+
+/* ======================================================
+   5. MAIN FORM CARD
+====================================================== */
+
+.wizard-card {
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid #e0e7ef;
+  border-radius: 20px;
+
+  background: var(--demo-white);
+
+  box-shadow:
+    0 15px 45px rgba(23, 47, 83, 0.07);
+}
+
+.wizard-form-fieldset {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.wizard-card-content {
+  min-height: 430px;
+  padding: 38px 42px;
+}
+
+
+/* ======================================================
+   6. SECTION TITLE
+====================================================== */
+
+.wizard-section-title {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  margin-bottom: 30px;
+  padding-bottom: 25px;
+
+  border-bottom: 1px solid #e7edf4;
+}
+
+.wizard-section-title > div {
+  min-width: 0;
+}
+
+.wizard-section-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+
+  border: 1px solid #f3dfce;
+  border-radius: 15px;
+
+  color: var(--demo-accent-dark);
+  background: var(--demo-accent-light);
+}
+
+.wizard-section-number {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--demo-accent-dark);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.wizard-section-title h2 {
+  margin: 0;
+
+  color: var(--demo-primary);
+
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.wizard-section-title p {
+  margin: 6px 0 0;
+
+  color: var(--demo-muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ======================================================
+   7. FORM GRID
+====================================================== */
+
+.wizard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 24px 22px;
+}
+
+.wizard-field {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 8px;
+}
+
+.wizard-field > span {
+  color: #34465f;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.wizard-field > span b {
+  color: var(--demo-error);
+}
+
+
+/* ======================================================
+   8. INPUTS, SELECTS & TEXTAREAS
+====================================================== */
+
+.wizard-field input,
+.wizard-field select,
+.wizard-field textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  border: 1px solid var(--demo-border);
+  border-radius: 10px;
+
+  outline: none;
+
+  color: var(--demo-text);
+  background: #fbfcfe;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color var(--demo-transition),
+    background var(--demo-transition),
+    box-shadow var(--demo-transition);
+}
+
+.wizard-field input,
+.wizard-field select {
+  min-height: 49px;
+  padding: 0 14px;
+}
+
+.wizard-field textarea {
+  min-height: 115px;
+  padding: 13px 14px;
+
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.wizard-field input::placeholder,
+.wizard-field textarea::placeholder {
+  color: #7b899c;
+  opacity: 1;
+}
+
+.wizard-field select {
+  cursor: pointer;
+}
+
+.wizard-field select option {
+  color: var(--demo-text);
+  background: var(--demo-white);
+}
+
+.wizard-field input:hover,
+.wizard-field select:hover,
+.wizard-field textarea:hover {
+  border-color: #aebdce;
+}
+
+.wizard-field input:focus,
+.wizard-field select:focus,
+.wizard-field textarea:focus {
+  border-color: var(--demo-accent);
+
+  background: var(--demo-white);
+
+  box-shadow:
+    0 0 0 3px rgba(217, 121, 44, 0.13);
+}
+
+.wizard-field input[type="date"],
+.wizard-field input[type="time"] {
+  color-scheme: light;
+}
+
+.wizard-field input:disabled,
+.wizard-field select:disabled,
+.wizard-field textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+
+/* ======================================================
+   9. HELPER TEXT & CHARACTER COUNTER
+====================================================== */
+
+.wizard-field-helper {
+  display: block;
+
+  color: var(--demo-muted);
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.wizard-character-count {
+  align-self: flex-end;
+
+  color: var(--demo-muted);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ======================================================
+   10. INDIVIDUAL FIELD VALIDATION
+====================================================== */
+
+.wizard-field-invalid > span {
+  color: var(--demo-error);
+}
+
+.wizard-field-invalid input,
+.wizard-field-invalid select,
+.wizard-field-invalid textarea,
+.wizard-field input[aria-invalid="true"],
+.wizard-field select[aria-invalid="true"],
+.wizard-field textarea[aria-invalid="true"] {
+  border-color: var(--demo-error);
+  background: var(--demo-error-light);
+}
+
+.wizard-field-invalid input:focus,
+.wizard-field-invalid select:focus,
+.wizard-field-invalid textarea:focus {
+  border-color: var(--demo-error);
+
+  box-shadow:
+    0 0 0 3px rgba(198, 40, 40, 0.12);
+}
+
+.wizard-field-error {
+  display: block;
+
+  color: var(--demo-error);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   11. CHECKBOX GROUPS
+====================================================== */
+
+.wizard-check-group {
+  margin-top: 28px;
+}
+
+.wizard-check-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wizard-check-heading strong {
+  color: var(--demo-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wizard-check-heading > span {
+  color: var(--demo-accent-dark);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.wizard-check-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.wizard-check-option {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  min-height: 47px;
+
+  gap: 10px;
+  padding: 11px 12px;
+
+  border: 1px solid #dce3ec;
+  border-radius: 9px;
+
+  background: #fbfcfe;
+
+  cursor: pointer;
+
+  transition:
+    border-color var(--demo-transition),
+    background var(--demo-transition),
+    box-shadow var(--demo-transition);
+}
+
+.wizard-check-option:hover {
+  border-color: var(--demo-accent);
+  background: #fffaf5;
+}
+
+.wizard-check-option input {
+  flex-shrink: 0;
+
+  width: 17px;
+  height: 17px;
+  margin: 0;
+
+  accent-color: var(--demo-accent-dark);
+
+  cursor: pointer;
+}
+
+.wizard-check-option span {
+  min-width: 0;
+
+  color: var(--demo-text-secondary);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Selected subject or preferred day */
+
+.wizard-check-option.wizard-check-selected {
+  border-color: var(--demo-accent);
+  background: var(--demo-accent-light);
+
+  box-shadow:
+    0 0 0 1px rgba(217, 121, 44, 0.08);
+}
+
+.wizard-check-selected span {
+  color: var(--demo-accent-dark);
+  font-weight: 700;
+}
+
+.wizard-check-group-invalid {
+  padding: 14px;
+
+  border: 1px solid #e6a3a3;
+  border-radius: 10px;
+
+  background: #fffafa;
+}
+
+.wizard-check-group-invalid .wizard-field-error {
+  margin-top: 12px;
+}
+
+.wizard-check-option:focus-within {
+  outline: 2px solid var(--demo-accent-dark);
+  outline-offset: 2px;
+}
+
+.wizard-conditional-field {
+  margin-top: 18px;
+  padding: 17px;
+
+  border: 1px solid #f0d7c3;
+  border-radius: 10px;
+
+  background: #fffaf5;
+}
+
+/* ======================================================
+   12. COMPLETE REVIEW SECTION
+====================================================== */
+
+.wizard-review {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.wizard-review-section {
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid #e0e7ef;
+  border-radius: 13px;
+
+  background: #fbfcfe;
+}
+
+.wizard-review-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.wizard-review-heading h3 {
+  margin: 0;
+
+  color: var(--demo-primary);
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.wizard-review-heading button {
+  flex-shrink: 0;
+
+  min-height: 34px;
+  padding: 7px 15px;
+
+  border: 1px solid #e6c5a9;
+  border-radius: 7px;
+
+  color: var(--demo-accent-dark);
+  background: var(--demo-accent-light);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background var(--demo-transition),
+    border-color var(--demo-transition);
+}
+
+.wizard-review-heading button:hover {
+  border-color: var(--demo-accent);
+  background: #ffe5d0;
+}
+
+.wizard-review-row,
+.wizard-summary-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+  padding: 11px 0;
+
+  border-top: 1px solid #e8edf3;
+}
+
+.wizard-summary-row > span {
+  flex: 0 0 38%;
+
+  min-width: 0;
+
+  color: var(--demo-muted);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.wizard-summary-row strong {
+  flex: 1;
+  min-width: 0;
+
+  color: var(--demo-text);
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   13. CONSENT & INFORMATION NOTICE
+====================================================== */
+
+.wizard-final-consent {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+  margin-top: 24px;
+  padding: 17px;
+
+  border: 1px solid #cde7d7;
+  border-radius: 10px;
+
+  color: #21633e;
+  background: var(--demo-success-light);
+}
+
+.wizard-final-consent svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.wizard-final-consent p {
+  min-width: 0;
+  margin: 0;
+
+  color: #356047;
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.wizard-final-consent a {
+  color: var(--demo-primary);
+
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
+/* ======================================================
+   14. GENERAL ERROR MESSAGE
+====================================================== */
+
+.wizard-error {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  margin: 0 42px 22px;
+  padding: 15px 17px;
+
+  border: 1px solid #edbaba;
+  border-left: 4px solid var(--demo-error);
+  border-radius: 10px;
+
+  color: #a32626;
+  background: var(--demo-error-light);
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.wizard-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.wizard-error span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   15. WIZARD NAVIGATION
+====================================================== */
+
+.wizard-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding: 23px 42px;
+
+  border-top: 1px solid #e7edf4;
+
+  background: #fcfdff;
+}
+
+.wizard-previous,
+.wizard-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 49px;
+  padding: 12px 23px;
+
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background var(--demo-transition),
+    border-color var(--demo-transition),
+    transform var(--demo-transition),
+    box-shadow var(--demo-transition);
+}
+
+.wizard-previous svg,
+.wizard-next svg {
+  flex-shrink: 0;
+}
+
+
+/* Previous button */
+
+.wizard-previous {
+  border: 1px solid var(--demo-border);
+
+  color: var(--demo-text-secondary);
+  background: var(--demo-white);
+}
+
+.wizard-previous:hover:not(:disabled) {
+  border-color: #aebdce;
+  background: #f2f5fa;
+}
+
+
+/* Continue button */
+
+.wizard-next {
+  margin-left: auto;
+
+  border: 0;
+
+  color: var(--demo-white);
+
+  background: linear-gradient(
+    110deg,
+    var(--demo-primary),
+    var(--demo-primary-light)
+  );
+
+  box-shadow:
+    0 6px 17px rgba(23, 47, 83, 0.16);
+}
+
+.wizard-next:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  background: var(--demo-primary-dark);
+
+  box-shadow:
+    0 8px 20px rgba(23, 47, 83, 0.2);
+}
+
+
+/* Submit button */
+
+.wizard-submit {
+  background: linear-gradient(
+    110deg,
+    #b85e1d,
+    #c66a25
+  );
+
+  box-shadow:
+    0 6px 17px rgba(184, 94, 29, 0.18);
+}
+
+.wizard-submit:hover:not(:disabled) {
+  background: #a95216;
+}
+
+
+/* Disabled state */
+
+.wizard-previous:disabled,
+.wizard-next:disabled {
+  opacity: 0.55;
+
+  transform: none;
+  box-shadow: none;
+
+  cursor: not-allowed;
+}
+
+.wizard-form-fieldset:disabled
+.wizard-check-option {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.wizard-form-fieldset:disabled
+.wizard-check-option input {
+  cursor: not-allowed;
+}
+
+
+/* ======================================================
+   16. SUBMISSION LOADING SPINNER
+====================================================== */
+
+.wizard-spinner {
+  flex-shrink: 0;
+
+  animation:
+    brhtDemoSpinner 0.85s linear infinite;
+}
+
+@keyframes brhtDemoSpinner {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ======================================================
+   17. PAGE FOOTER
+====================================================== */
+
+.wizard-footer {
+  max-width: 680px;
+  margin: 22px auto 0;
+
+  color: var(--demo-muted);
+
+  font-size: 12px;
+  line-height: 1.8;
+
+  text-align: center;
+}
+
+/* ======================================================
+   18. SUCCESS SCREEN
+====================================================== */
+
+.wizard-success-card {
+  max-width: 850px;
+  margin: 0 auto;
+
+  border-top: 4px solid var(--demo-success);
+
+  animation:
+    brhtDemoSuccessIn 0.4s ease both;
+}
+
+.wizard-success-card .wizard-card-content {
+  min-height: auto;
+}
+
+.wizard-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 90px;
+  height: 90px;
+
+  margin: 0 auto 28px;
+
+  border: 1px solid #c9e8d5;
+  border-radius: 50%;
+
+  color: var(--demo-success);
+  background: var(--demo-success-light);
+
+  box-shadow:
+    0 0 0 8px rgba(22, 131, 77, 0.05);
+}
+
+.wizard-success-card .wizard-section-icon {
+  border-color: #c9e8d5;
+
+  color: var(--demo-success);
+  background: var(--demo-success-light);
+}
+
+.wizard-success-card .wizard-section-number {
+  color: var(--demo-success);
+}
+
+@keyframes brhtDemoSuccessIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ======================================================
+   19. REQUEST REFERENCE BOX
+====================================================== */
+
+.wizard-reference-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 13px;
+
+  margin-bottom: 26px;
+  padding: 27px 20px;
+
+  border: 1px dashed #b6c7dc;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #f2f6fc,
+    #fbfcfe
+  );
+
+  text-align: center;
+}
+
+.wizard-reference-label {
+  color: var(--demo-muted);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wizard-reference-code {
+  max-width: 100%;
+
+  color: var(--demo-primary);
+
+  font-family:
+    Consolas,
+    "Courier New",
+    monospace;
+
+  font-size: clamp(17px, 3.5vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.wizard-reference-box > small {
+  color: var(--demo-muted);
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* ======================================================
+   20. COPY REFERENCE BUTTON
+====================================================== */
+
+.wizard-copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 17px;
+
+  border: 1px solid #c9d5e4;
+  border-radius: 8px;
+
+  color: var(--demo-primary);
+  background: var(--demo-white);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background var(--demo-transition),
+    border-color var(--demo-transition);
+}
+
+.wizard-copy-button:hover {
+  border-color: var(--demo-primary);
+  background: #edf3fb;
+}
+
+.wizard-copy-status {
+  max-width: 100%;
+  margin: 0;
+
+  color: var(--demo-text-secondary);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   21. WHAT HAPPENS NEXT
+====================================================== */
+
+.wizard-next-steps {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  margin-top: 25px;
+  padding: 22px;
+
+  border: 1px solid #e1e7ef;
+  border-radius: 13px;
+
+  background: #fbfcfe;
+}
+
+.wizard-next-steps h3 {
+  margin: 0 0 3px;
+
+  color: var(--demo-primary);
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.wizard-next-step-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 13px;
+}
+
+.wizard-next-step-item > svg {
+  flex-shrink: 0;
+
+  width: 37px;
+  height: 37px;
+  padding: 9px;
+
+  border-radius: 10px;
+
+  color: var(--demo-success);
+  background: var(--demo-success-light);
+}
+
+.wizard-next-step-item > div {
+  min-width: 0;
+}
+
+.wizard-next-step-item strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: var(--demo-primary);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wizard-next-step-item p {
+  margin: 0;
+
+  color: var(--demo-muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* ======================================================
+   22. SUCCESS ACTIONS
+====================================================== */
+
+.wizard-success-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 13px;
+  margin-top: 27px;
+}
+
+.wizard-whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 49px;
+  padding: 12px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  color: var(--demo-white);
+
+  background: linear-gradient(
+    110deg,
+    #087c43,
+    #16834d
+  );
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  text-align: center;
+  text-decoration: none;
+
+  transition:
+    background var(--demo-transition),
+    transform var(--demo-transition);
+}
+
+.wizard-whatsapp-button svg {
+  flex-shrink: 0;
+}
+
+.wizard-whatsapp-button:hover {
+  transform: translateY(-2px);
+  background: #096a3b;
+}
+
+.wizard-home-link {
+  grid-column: 1 / -1;
+
+  justify-self: center;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+  padding: 8px 12px;
+
+  color: var(--demo-primary);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.wizard-home-link:hover {
+  color: var(--demo-accent-dark);
+}
+
+/* ======================================================
+   23. TABLET RESPONSIVE
+====================================================== */
+
+@media (max-width: 900px) {
+
+  .demo-wizard-page {
+    padding: 42px 18px 50px;
+  }
+
+  .wizard-card-content {
+    padding: 32px;
+  }
+
+  .wizard-navigation {
+    padding: 20px 32px;
+  }
+
+  .wizard-error {
+    margin-right: 32px;
+    margin-left: 32px;
+  }
+
+  .wizard-progress {
+    padding: 22px;
+  }
+
+}
+
+
+/* ======================================================
+   24. SMALL TABLET
+====================================================== */
+
+@media (max-width: 720px) {
+
+  .demo-wizard-page {
+    padding: 35px 14px 45px;
+  }
+
+  .wizard-header {
+    margin-bottom: 25px;
+  }
+
+  .wizard-card-content {
+    padding: 27px 24px;
+  }
+
+  .wizard-navigation {
+    padding: 18px 24px;
+  }
+
+  .wizard-error {
+    margin-right: 24px;
+    margin-left: 24px;
+  }
+
+  .wizard-grid {
+    gap: 20px 16px;
+  }
+
+  .wizard-check-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wizard-step-list {
+    gap: 7px;
+  }
+
+  .wizard-step-name {
+    font-size: 10px;
+  }
+
+  .wizard-step-circle {
+    width: 39px;
+    height: 39px;
+  }
+
+}
+
+
+/* ======================================================
+   25. MOBILE RESPONSIVE
+====================================================== */
+
+@media (max-width: 520px) {
+
+  .demo-wizard-page {
+    padding: 27px 12px 35px;
+  }
+
+  .wizard-header {
+    margin-bottom: 22px;
+  }
+
+  .wizard-brand {
+    padding: 7px 11px;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .wizard-header h1 {
+    margin: 13px 0 10px;
+
+    font-size: 28px;
+    letter-spacing: -0.6px;
+  }
+
+  .wizard-header p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .wizard-progress {
+    margin-bottom: 18px;
+    padding: 17px 14px;
+
+    border-radius: 13px;
+  }
+
+  .wizard-progress-top,
+  .wizard-progress-top strong {
+    font-size: 11px;
+  }
+
+  .wizard-progress-track {
+    height: 6px;
+  }
+
+  .wizard-step-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 17px 8px;
+    margin-top: 20px;
+  }
+
+  .wizard-step-circle {
+    width: 37px;
+    height: 37px;
+  }
+
+  .wizard-step-circle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .wizard-step-name {
+    font-size: 10px;
+  }
+
+  .wizard-card {
+    border-radius: 15px;
+  }
+
+  .wizard-card-content {
+    min-height: 0;
+    padding: 23px 17px;
+  }
+
+  .wizard-section-title {
+    align-items: flex-start;
+
+    gap: 11px;
+    margin-bottom: 23px;
+    padding-bottom: 20px;
+  }
+
+  .wizard-section-icon {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 11px;
+  }
+
+  .wizard-section-number {
+    font-size: 9px;
+  }
+
+  .wizard-section-title h2 {
+    font-size: 18px;
+  }
+
+  .wizard-section-title p {
+    font-size: 12px;
+  }
+
+  .wizard-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .wizard-field {
+    gap: 7px;
+  }
+
+  .wizard-field > span {
+    font-size: 12px;
+  }
+
+  .wizard-field input,
+  .wizard-field select,
+  .wizard-field textarea {
+    font-size: 16px;
+  }
+
+  .wizard-field input,
+  .wizard-field select {
+    min-height: 48px;
+    padding: 0 12px;
+  }
+
+  .wizard-field textarea {
+    min-height: 105px;
+    padding: 11px 12px;
+  }
+
+  .wizard-field-helper,
+  .wizard-character-count {
+    font-size: 11px;
+  }
+
+  .wizard-field-error {
+    font-size: 11px;
+  }
+
+  .wizard-check-group {
+    margin-top: 23px;
+  }
+
+  .wizard-check-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .wizard-check-option {
+    min-height: 44px;
+
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .wizard-check-option span {
+    font-size: 11px;
+  }
+
+  .wizard-check-option input {
+    width: 16px;
+    height: 16px;
+  }
+
+  .wizard-check-group-invalid {
+    padding: 10px;
+  }
+
+  .wizard-conditional-field {
+    padding: 13px;
+  }
+
+  .wizard-review-section {
+    padding: 14px;
+  }
+
+  .wizard-review-heading h3 {
+    font-size: 13px;
+  }
+
+  .wizard-review-heading button {
+    min-height: 32px;
+    padding: 6px 11px;
+  }
+
+  .wizard-summary-row {
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .wizard-summary-row > span {
+    flex-basis: 40%;
+    font-size: 11px;
+  }
+
+  .wizard-summary-row strong {
+    font-size: 12px;
+  }
+
+  .wizard-final-consent {
+    gap: 9px;
+    padding: 13px;
+  }
+
+  .wizard-final-consent p {
+    font-size: 11px;
+  }
+
+  .wizard-error {
+    margin: 0 17px 18px;
+    padding: 12px;
+
+    font-size: 12px;
+  }
+
+  .wizard-navigation {
+    gap: 10px;
+    padding: 17px;
+  }
+
+  .wizard-previous,
+  .wizard-next {
+    min-height: 46px;
+    padding: 10px 14px;
+
+    gap: 6px;
+
+    font-size: 12px;
+  }
+
+  .wizard-submit {
+    font-size: 11px;
+  }
+
+  .wizard-success-icon {
+    width: 75px;
+    height: 75px;
+
+    margin-bottom: 24px;
+  }
+
+  .wizard-success-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .wizard-reference-box {
+    padding: 21px 12px;
+  }
+
+  .wizard-next-steps {
+    padding: 16px;
+  }
+
+  .wizard-success-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-success-actions .wizard-previous,
+  .wizard-whatsapp-button {
+    width: 100%;
+  }
+
+  .wizard-footer {
+    font-size: 11px;
+  }
+
+}
+
+
+/* ======================================================
+   26. EXTRA SMALL MOBILE
+====================================================== */
+
+@media (max-width: 360px) {
+
+  .demo-wizard-page {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .wizard-header h1 {
+    font-size: 25px;
+  }
+
+  .wizard-card-content {
+    padding: 20px 13px;
+  }
+
+  .wizard-section-title h2 {
+    font-size: 16px;
+  }
+
+  .wizard-section-title {
+    gap: 9px;
+  }
+
+  .wizard-check-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-navigation {
+    flex-wrap: wrap;
+    padding: 14px 13px;
+  }
+
+  .wizard-navigation .wizard-previous,
+  .wizard-navigation .wizard-next {
+    flex: 1 1 100%;
+
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .wizard-summary-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .wizard-summary-row > span {
+    flex-basis: auto;
+  }
+
+  .wizard-summary-row strong {
+    text-align: left;
+  }
+
+  .wizard-reference-code {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+
+  .wizard-error {
+    margin-right: 13px;
+    margin-left: 13px;
+  }
+
+}
+
+
+/* ======================================================
+   27. KEYBOARD ACCESSIBILITY
+====================================================== */
+
+.wizard-step-item:focus-visible,
+.wizard-previous:focus-visible,
+.wizard-next:focus-visible,
+.wizard-review-heading button:focus-visible,
+.wizard-copy-button:focus-visible,
+.wizard-whatsapp-button:focus-visible,
+.wizard-home-link:focus-visible,
+.wizard-final-consent a:focus-visible {
+  outline: 3px solid var(--demo-accent-dark);
+  outline-offset: 4px;
+}
+
+.wizard-header h1:focus-visible {
+  outline: 2px solid var(--demo-primary);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+
+/* ======================================================
+   28. REDUCED MOTION
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .demo-wizard-page *,
+  .demo-wizard-page *::before,
+  .demo-wizard-page *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .wizard-next:hover,
+  .wizard-whatsapp-button:hover,
+  .wizard-step-item:hover .wizard-step-circle {
+    transform: none;
+  }
+
+}
+
+
+/* ======================================================
+   END OF PROFESSIONAL FREE DEMO WIZARD CSS
+====================================================== */

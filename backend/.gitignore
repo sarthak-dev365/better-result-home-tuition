@@ -1,0 +1,47 @@
+# ======================================================
+# BRHT BACKEND GIT IGNORE
+# ======================================================
+
+# Dependencies
+node_modules/
+
+# Environment credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Private uploaded documents
+uploads/*
+!uploads/.gitkeep
+
+# Temporary upload files
+temp/
+tmp/
+
+# Sensitive API responses
+tests/*response*.json
+
+# Local backups
+backups/
+
+# Test coverage
+coverage/
+
+# Logs
+*.log
+logs/
+
+# Private keys
+*.pem
+*.key
+*.p12
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# ======================================================
+# END OF BACKEND GIT IGNORE
+# ======================================================
+/.document-recovery/

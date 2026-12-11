@@ -1,0 +1,438 @@
+
+/* =========================================
+   ACADEMIC PROGRAMMES TIMELINE
+========================================= */
+
+.classes-section {
+  width: 100%;
+  padding: 85px 24px 95px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.classes-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.classes-heading {
+  max-width: 730px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.classes-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: #ed7a24;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.classes-heading h2 {
+  margin: 0;
+  color: #10213c;
+  font-size: clamp(31px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.classes-heading h2 span {
+  color: #ed7a24;
+}
+
+.classes-heading > p {
+  max-width: 650px;
+  margin: 17px auto 0;
+  color: #68758a;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   TIMELINE STRUCTURE
+========================================= */
+
+.classes-timeline {
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 5px 0;
+}
+
+/* Continuous vertical line */
+
+.classes-timeline::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 65px;
+  left: 35px;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    #ed7a24 0%,
+    #f6b77e 50%,
+    #e9edf3 100%
+  );
+  border-radius: 10px;
+}
+
+/* =========================================
+   TIMELINE ITEM
+========================================= */
+
+.class-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 25px;
+  padding-bottom: 35px;
+  animation: timelineReveal 0.7s ease both;
+  animation-delay: calc(var(--timeline-index) * 100ms);
+}
+
+.class-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* =========================================
+   NUMBER MARKER
+========================================= */
+
+.class-timeline-marker {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 24px;
+}
+
+.class-timeline-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  color: #ffffff;
+  background: #ed7a24;
+  border: 5px solid #fff1e6;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #f4c59f;
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: timelinePulse 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--timeline-index) * 180ms);
+}
+
+.class-timeline-item:hover .class-timeline-number {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgba(237, 122, 36, 0.12);
+}
+
+/* =========================================
+   PROGRAMME CONTENT
+========================================= */
+
+.class-timeline-content {
+  min-width: 0;
+  padding: 25px 28px;
+  background: #ffffff;
+  border: 1px solid #e9edf3;
+  border-left: 4px solid #ed7a24;
+  border-radius: 7px;
+  box-shadow: 0 5px 18px rgba(16, 33, 60, 0.035);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.class-timeline-item:hover .class-timeline-content {
+  transform: translateX(5px);
+  background: #fffdfb;
+  box-shadow: 0 12px 28px rgba(16, 33, 60, 0.075);
+}
+
+/* =========================================
+   CONTENT TOP
+========================================= */
+
+.class-timeline-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.class-timeline-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  color: #ed7a24;
+  background: #fff1e6;
+  border-radius: 6px;
+}
+
+.class-range {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  color: #b95b17;
+  background: #fff4e9;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* =========================================
+   TITLE AND DESCRIPTION
+========================================= */
+
+.class-timeline-content h3 {
+  margin: 0 0 9px;
+  color: #10213c;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.class-description {
+  max-width: 760px;
+  margin: 0;
+  color: #68758a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   SUBJECTS
+========================================= */
+
+.class-subjects {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f4;
+}
+
+.class-subject-label {
+  display: block;
+  margin-bottom: 11px;
+  color: #929eae;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.class-subject-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.class-subject {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  color: #526176;
+  background: #f6f8fb;
+  border: 1px solid #edf0f4;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   BOARD / EXAM LABEL
+========================================= */
+
+.class-board {
+  margin: 16px 0 0;
+  color: #ed7a24;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes timelinePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px #f4c59f;
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(237, 122, 36, 0.12);
+  }
+}
+
+@keyframes timelineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .classes-section {
+    padding: 70px 20px;
+  }
+
+  .classes-heading {
+    margin-bottom: 45px;
+  }
+
+  .class-timeline-item {
+    gap: 18px;
+  }
+
+  .class-timeline-content {
+    padding: 22px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .classes-section {
+    padding: 55px 16px 65px;
+  }
+
+  .classes-heading {
+    margin-bottom: 35px;
+  }
+
+  .classes-heading h2 {
+    font-size: 29px;
+    line-height: 1.25;
+  }
+
+  .classes-heading > p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .classes-timeline::before {
+    left: 20px;
+    top: 25px;
+    bottom: 45px;
+    width: 2px;
+  }
+
+  .class-timeline-item {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 11px;
+    padding-bottom: 24px;
+  }
+
+  .class-timeline-marker {
+    padding-top: 18px;
+  }
+
+  .class-timeline-number {
+    width: 39px;
+    height: 39px;
+    border-width: 4px;
+    font-size: 10px;
+  }
+
+  .class-timeline-content {
+    padding: 19px 15px;
+    border-left-width: 3px;
+  }
+
+  .class-timeline-item:hover .class-timeline-content {
+    transform: translateX(2px);
+  }
+
+  .class-timeline-top {
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 13px;
+  }
+
+  .class-timeline-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .class-range {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .class-timeline-content h3 {
+    font-size: 17px;
+  }
+
+  .class-description {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .class-subjects {
+    margin-top: 16px;
+    padding-top: 13px;
+  }
+
+  .class-subject-list {
+    gap: 6px;
+  }
+
+  .class-subject {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .class-board {
+    margin-top: 13px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .class-timeline-item,
+  .class-timeline-number {
+    animation: none;
+  }
+
+  .class-timeline-content,
+  .class-timeline-number {
+    transition: none;
+  }
+}

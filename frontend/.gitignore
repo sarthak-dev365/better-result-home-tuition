@@ -1,0 +1,63 @@
+# ======================================================
+# BETTER RESULT HOME TUITION
+# ROOT GIT IGNORE
+# ======================================================
+
+# Dependencies
+node_modules/
+
+# Next.js build files
+.next/
+out/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Environment credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Database backups
+/backups/
+*.sql.gz
+*.dump
+
+# Private teacher documents
+/backend/uploads/*
+!/backend/uploads/.gitkeep
+
+# Temporary files
+/backend/temp/
+/backend/tmp/
+
+# Sensitive test responses
+/backend/tests/*response*.json
+
+# Local source review files
+/*-review.txt
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Hosting configuration
+.vercel/
+
+# Private keys
+*.pem
+*.key
+*.p12
+
+# ======================================================
+# END OF ROOT GIT IGNORE
+# ======================================================

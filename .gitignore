@@ -1,0 +1,69 @@
+# BETTER RESULT HOME TUITION
+
+# Dependencies
+node_modules/
+
+# Build files
+.next/
+out/
+dist/
+build/
+coverage/
+.vercel/
+*.tsbuildinfo
+
+# Environment credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Backups and archives
+/backups/
+*.bak
+*.zip
+*.dump
+*.sql.gz
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+/backend/certificates/
+
+# Private documents and audit data
+/backend/uploads/*
+!/backend/uploads/.gitkeep
+/backend/.payment-audit/
+/backend/.document-recovery/
+/backend/temp/
+/backend/tmp/
+
+# Testing and review files
+/backend/tests/
+/backend/smtp-test.mjs
+/backend/cloudinary-*.txt
+*-review.txt
+/backend/scripts/review-*.js
+/backend/scripts/upgrade-public-routes-cloudinary.js
+
+# Accidental command files
+/frontend/cd
+/frontend/copy
+/frontend/echo
+/frontend/mkdir
+/frontend/npm
+/frontend/xcopy
+
+# Old design backup
+/find-a-tutor-original.css
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Operating system
+.DS_Store
+Thumbs.db
