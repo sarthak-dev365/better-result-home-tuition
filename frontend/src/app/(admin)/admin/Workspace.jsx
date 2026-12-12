@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-export const workspaceTabs=[['ws-teacher','Teachers'],['ws-student','Students'],['ws-assignments','Assignments & schedules'],['ws-followups','Review & follow-ups'],['ws-emails','Email management'],['ws-recycle','Central recycle bin'],['ws-audit','Audit logs'],['ws-reports','Reports & exports'],['ws-account','Admin account']];
+export const workspaceTabs=[['ws-teacher','Teachers'],['ws-student','Students'],['ws-assignments','Assignments & schedules'],['ws-followups','Review & follow-ups'],['ws-recycle','Central recycle bin'],['ws-audit','Audit logs'],['ws-reports','Reports & exports'],['ws-account','Admin account']];
 const blank={name:'',mobile:'',email:'',city:'',subjects:'',notes:'',status:'active'};
 const pretty=k=>k.replaceAll('_',' ');
 function Fields({values,set,options={}}){return <div className="ws-fields">{Object.entries(values).map(([k,v])=><label key={k}>{pretty(k)}{options[k]?<select value={v} onChange={e=>set({...values,[k]:e.target.value})}><option value="">Select</option>{options[k].map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>:<input value={v} type={k.includes('date')?'date':k==='email'?'email':k.includes('password')?'password':'text'} onChange={e=>set({...values,[k]:e.target.value})}/>}</label>)}</div>}

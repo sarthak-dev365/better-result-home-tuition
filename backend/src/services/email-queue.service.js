@@ -1,6 +1,11 @@
 import nodemailer from 'nodemailer';
 import { query } from '../config/db.js';
 export async function enqueueTeacherEmail(connection, id, event) {
+  // Automatic email is disabled until future integration.
+  if (process.env.MAIL_ENABLED !== 'true') {
+    return;
+  }
+
   await connection.execute(
     `INSERT INTO teacher_email_queue
       (application_id, event_type, next_attempt_at)

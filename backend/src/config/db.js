@@ -22,6 +22,11 @@ export const pool = mysql.createPool({
   ssl: {
     ca,
     rejectUnauthorized: true,
+
+    // Railway MySQL auto-generated certificate does not
+    // match the private DNS hostname.
+    // CA certificate verification remains enabled.
+    verifyIdentity: false,
   },
 
   waitForConnections: true,

@@ -26,7 +26,33 @@ const resources={inquiries:'contact_inquiries','tutor-requests':'tutor_requests'
 route('get','/followups',async()=>({data:await query('SELECT * FROM brht_followups ORDER BY id DESC LIMIT 500')}));
 route('post','/followups',async req=>{const p=parse(z.object({resource:z.enum(Object.keys(resources)),record_id:z.string(),note:txt(2000).min(1),due_date:z.union([day,z.literal('')])}).strict(),req.body);return transaction(async c=>{const [[r]]=await c.execute('SELECT id FROM '+resources[p.resource]+' WHERE id=? AND deleted_at IS NULL FOR UPDATE',[id(p.record_id)]);if(!r)fail('Record not found',404);const [v]=await c.execute('INSERT INTO brht_followups(resource,record_id,note,due_date,admin_id) VALUES(?,?,?,?,?)',[p.resource,p.record_id,p.note,p.due_date||null,req.admin.id]);await audit(c,req,'note','brht_followups',v.insertId);return {};});});
 route('get','/emails',async()=>({data:await query('SELECT q.id,q.application_id,a.reference_code,q.event_type,q.status,q.attempts,q.next_attempt_at,q.sent_at,q.last_error FROM teacher_email_queue q JOIN teacher_applications a ON a.id=q.application_id ORDER BY q.id DESC LIMIT 500')}));
-route('post','/emails/:id/retry',async req=>transaction(async c=>{const key=id(req.params.id);const [r]=await c.execute("UPDATE teacher_email_queue SET status='pending',next_attempt_at=UTC_TIMESTAMP(),claimed_at=NULL,attempts=0 WHERE id=? AND status='failed' AND last_error IN ('EAUTH','ECONNECTION','EDNS')",[key]);if(!r.affectedRows)fail('Only definite connection failures can be retried; review uncertain delivery manually',409);await audit(c,req,'retry','teacher_email_queue',key);return {};}));
+
+route('post', '/emails/:id/retry', async req => {
+  if (process.env.MAIL_ENABLED !== 'true') {
+    fail('Automatic email service is currently disabled.', 503);
+  }
+
+  return transaction(async c => {
+    const key = id(req.params.id);
+
+    const [r] = await c.execute(
+      "UPDATE teacher_email_queue SET status='pending',next_attempt_at=UTC_TIMESTAMP(),claimed_at=NULL,attempts=0 WHERE id=? AND status='failed' AND last_error IN ('EAUTH','ECONNECTION','EDNS')",
+      [key]
+    );
+
+    if (!r.affectedRows) {
+      fail(
+        'Only definite connection failures can be retried; review uncertain delivery manually',
+        409
+      );
+    }
+
+    await audit(c, req, 'retry', 'teacher_email_queue', key);
+
+    return {};
+  });
+});
+
 route('get','/recycle',async()=>({data:(await Promise.all(Object.entries(resources).map(async ([resource,table])=>(await query('SELECT id,reference_code,deleted_at,delete_reason FROM '+table+' WHERE deleted_at IS NOT NULL ORDER BY id DESC LIMIT 100')).map(r=>({...r,resource}))))).flat()}));
 route('get','/audit',async()=>({data:await query('SELECT id,admin_id,action,resource,record_id,created_at FROM admin_audit_logs ORDER BY id DESC LIMIT 500')}));
 

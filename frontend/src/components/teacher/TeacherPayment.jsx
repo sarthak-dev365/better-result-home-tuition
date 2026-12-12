@@ -19,7 +19,7 @@ export default function TeacherPayment({confirmation=false}) {
  const [emailStatus,setEmailStatus]=useState("unavailable");
  const [ready,setReady]=useState(false);
  const paymentLock=useRef(false);
- useEffect(()=>{try{const saved=JSON.parse(sessionStorage.getItem(recoveryKey)||"null");if(saved && typeof saved.reference==="string" && /^TCH-[A-Za-z0-9-]{1,36}$/.test(saved.reference)){setApplicationId(saved.reference);if(typeof saved.token==="string" && saved.token.length<=4096 && saved.expiresAt>Date.now())setPaymentToken(saved.token);}}catch{}finally{setReady(true);}},[]);
+ useEffect(()=>{const timer=window.setTimeout(()=>{try{const saved=JSON.parse(sessionStorage.getItem(recoveryKey)||"null");if(saved && typeof saved.reference=== "string" && /^TCH-[A-Za-z0-9-]{1,36}$/.test(saved.reference)){setApplicationId(saved.reference);if(typeof saved.token=== "string" && saved.token.length<=4096 && saved.expiresAt>Date.now())setPaymentToken(saved.token);}}catch{}finally{setReady(true);}},0);return ()=>window.clearTimeout(timer);},[]);
   const paymentRequest = async (action, extra = {}) => {
     const response = await fetch(`/api/teacher-applications/${encodeURIComponent(applicationId)}/payment/${action}`, {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -52,7 +52,7 @@ export default function TeacherPayment({confirmation=false}) {
     catch (error) { setPaymentMessage(error.message); }
     finally { paymentLock.current = false; setPaymentBusy(false); }
   };
- useEffect(()=>{if(paymentToken && applicationId)checkPayment();},[paymentToken,applicationId]);
+ useEffect(()=>{if(!paymentToken || !applicationId)return;const timer=window.setTimeout(()=>{void checkPayment();},0);return ()=>window.clearTimeout(timer);},[paymentToken,applicationId]);
  useEffect(()=>{if(!paymentToken || !applicationId || (paymentState==="paid" && (!confirmation || !["pending","sending"].includes(emailStatus))) || paymentState==="refunded")return;const timer=setInterval(()=>{if(document.visibilityState==="visible")checkPayment();},15000);return ()=>clearInterval(timer);},[paymentToken,applicationId,paymentState,confirmation,emailStatus]);
  const paid=paymentState==="paid";
  const support="https://wa.me/917037374833?text="+encodeURIComponent("Hello Better Result Home Tuition, I need help with teacher registration. Reference: "+applicationId);
@@ -62,7 +62,7 @@ export default function TeacherPayment({confirmation=false}) {
 
  {paymentToken && !paid && paymentState!=="refunded" && <div className="brht-verification-panel"><h3><Clock3 size={20}/> Awaiting payment confirmation</h3><p>After you send proof, our team checks the actual bank credit. This page refreshes automatically while open.</p><button className="brht-pay-secondary" disabled={paymentBusy} onClick={checkPayment}>{paymentBusy?"Please wait…":"Check Payment Status"}</button></div>}
  <p className="brht-pay-message" role="status">{paymentMessage||(!paymentToken?"Payment access unavailable or expired. Contact support with your reference.":paymentBusy?"Checking payment status…":"")}</p>{!paid && <p className="brht-pay-note">This page checks for confirmation automatically while open. If money has been deducted, do not pay again. Keep your application reference for support.</p>}</>}
- {paid && <div className="brht-next-steps"><h3><ShieldCheck size={22}/> Registration payment complete</h3><p>Your teaching profile is now ready for review. Our team will contact you regarding the next steps. Payment confirmation is not application approval.</p><p>Keep your application reference for future correspondence.</p><p role="status">{emailStatus==="sent"?"Confirmation email accepted by our email service. Please check your inbox or spam folder.":emailStatus==="pending"||emailStatus==="sending"?"Your confirmation email is awaiting delivery.":emailStatus==="failed"?"Email delivery could not be confirmed. Your payment remains verified.":"Email confirmation status is unavailable. Your payment remains verified."}</p><Link className="brht-pay-primary brht-home-action" href="/">Return to homepage</Link></div>}
+ {paid && <div className="brht-next-steps"><h3><ShieldCheck size={22}/> Registration payment complete</h3><p>Your teaching profile is now ready for review. Our team will contact you regarding the next steps. Payment confirmation is not application approval.</p><p>Keep your application reference for future correspondence.</p>{emailStatus!=="disabled" && <p role="status">{emailStatus==="sent"?"Confirmation email accepted by our email service. Please check your inbox or spam folder.":emailStatus==="pending"||emailStatus==="sending"?"Your confirmation email is awaiting delivery.":emailStatus==="failed"?"Email delivery could not be confirmed. Your payment remains verified.":"Email confirmation status is unavailable. Your payment remains verified."}</p>}<Link className="brht-pay-primary brht-home-action" href="/">Return to homepage</Link></div>}
  <div className="brht-pay-links"><a href={support} target="_blank" rel="noopener noreferrer">Contact support</a>{!paid && <Link href="/">Back to Home</Link>}</div>
 
  </section></div></main>;
